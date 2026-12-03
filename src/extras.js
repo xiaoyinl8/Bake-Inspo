@@ -50,15 +50,32 @@ function mixed(x, d) {
   const whole = Math.floor(n);
   return `${whole || ""}${FR[Math.round((n - whole) * 1000) / 1000] ?? ""}` || "0";
 }
-export function fmtAmount(grams, name, cups) {
+const OZ = 28.3495; // grams per ounce
+function spoons(tsp, g) {
+  const s = tsp < 3 ? `${mixed(tsp, 4)} tsp` : `${mixed(tsp / 3, 2)} tbsp`;
+  return s.startsWith("0") ? `${g} g` : `${s} (${g} g)`;
+}
+// units: "g" (grams), "cups" or "oz" (ounces and pounds by weight). true/false still work for older callers.
+export function fmtAmount(grams, name, units = "g") {
+  const mode = units === true ? "cups" : units === "cups" || units === "oz" ? units : "g";
   const g = Math.round(grams * 10) / 10;
-  const u = cups ? UNITS.find(([re]) => re.test(name))?.[1] : null;
-  if (!u) return `${g} g`;
-  if (u.each) {
+  if (mode === "g") return `${g} g`;
+  const u = UNITS.find(([re]) => re.test(name))?.[1];
+  if (u?.each) {
     const n = mixed(grams / u.each, 2);
     return n === "0" ? `${g} g` : n;
   }
-  const tsp = u.tsp ? grams / u.tsp : (grams / u.cup) * 48;
+  const tsp = u ? (u.tsp ? grams / u.tsp : (grams / u.cup) * 48) : null;
+  if (mode === "oz") {
+    if (u?.tsp && tsp < 12) return spoons(tsp, g); // pinches and spoonfuls stay in teaspoons
+    if (grams < 14) return `${g} g`; // too small to be useful in ounces
+    const q = Math.round((grams / OZ) * 4) / 4;
+    const lb = Math.floor(q / 16);
+    const rest = q - lb * 16;
+    const text = lb > 0 ? `${lb} lb${rest ? ` ${mixed(rest, 4)} oz` : ""}` : `${mixed(q, 4)} oz`;
+    return `${text} (${g} g)`;
+  }
+  if (!u) return `${g} g`;
   let s;
   if (tsp < 3) s = `${mixed(tsp, 4)} tsp`;
   else if (tsp < 12) s = `${mixed(tsp / 3, 2)} tbsp`;
@@ -135,14 +152,73 @@ export function suggestRecipes(query, all, limit = 4) {
     .map((x) => x.r);
 }
 
+
+/* ---------- search: everyday synonyms and typo tolerance ---------- */
+// Phrases people type (UK and US words, short forms) are rewritten into the words the recipes use.
+const PHRASES = [
+  [/\bcaster(?:\s+sugar)?\b|\bsuperfine sugar\b/g, "sugar"],
+  [/\bicing sugar\b|\bconfectioners'? sugar\b/g, "powdered sugar"],
+  [/\bplain flour\b|\bap flour\b/g, "all-purpose flour"],
+  [/\bself[- ]raising flour\b/g, "flour baking powder"],
+  [/\bbicarbonate of soda\b|\bbicarb(?:onate)?\b/g, "baking soda"],
+  [/\bdouble cream\b/g, "heavy cream"],
+  [/\bsingle cream\b/g, "cream"],
+  [/\bcorn ?flour\b/g, "cornstarch"],
+  [/\bgolden syrup\b|\btreacle\b/g, "molasses syrup"],
+  [/\bporridge oats\b/g, "oats"],
+  [/\bcourgettes?\b/g, "zucchini"],
+  [/\bsultanas?\b/g, "raisin"],
+  [/\bbiscuits?\b/g, "cookie biscuit"],
+  [/\bchoc\b/g, "chocolate"],
+  [/\bpb\b/g, "peanut butter"],
+];
+const vocabCache = new WeakMap();
+function vocabOf(r) {
+  let v = vocabCache.get(r);
+  if (!v) {
+    v = [...new Set([r.name, ...r.tags, ...r.ingredients.map((i) => i.name)].join(" ").toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 3))];
+    vocabCache.set(r, v);
+  }
+  return v;
+}
+// "bananna" -> banana, "choclate" -> chocolate. Only words of 5+ letters, so short words don't match by accident.
+const typoOK = (w, v) => w.length >= 5 && Math.abs(v.length - w.length) <= 2 && lev(v, w) <= (w.length >= 8 ? 2 : 1);
+
+export function searchRecipes(query, all) {
+  let q = query.toLowerCase();
+  for (const [re, to] of PHRASES) q = q.replace(re, to);
+  const words = q.split(/[,\s]+/).map((t) => t.trim()).filter(Boolean)
+    .map((t) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t));
+  if (words.length === 0) return [];
+  return all
+    .map((r) => {
+      const name = r.name.toLowerCase();
+      const hay = [name, ...r.tags, ...r.ingredients.map((i) => i.name)].join(" ").toLowerCase();
+      let score = 0;
+      for (const w of words) {
+        if (name.includes(w)) score += 3;
+        else if (hay.includes(w)) score += 2;
+        else if (vocabOf(r).some((v) => typoOK(w, v))) score += 1;
+      }
+      return { r, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.r);
+}
+
 /* ---------- shopping list ---------- */
+// list items look like { ingredients, mult } (mult = how much the person scaled that recipe, default 1)
 export function combine(list) {
   const map = new Map();
   for (const r of list) {
+    const m = r.mult > 0 ? r.mult : 1;
     for (const i of r.ingredients) {
       if (/egg wash/i.test(i.name)) continue;
-      const key = i.name.replace(/^[a-z ]+:\s*/i, "").replace(/\s*\(.*?\)/g, "").trim().toLowerCase();
-      map.set(key, (map.get(key) || 0) + i.grams);
+      // "filling: unsalted butter, softened (about 60 g)" -> "unsalted butter"; egg / eggs and yolk / yolks merge
+      const key = i.name.replace(/^[a-z ]+:\s*/i, "").replace(/\s*\(.*?\)/g, "").replace(/,.*$/, "").trim().toLowerCase()
+        .replace(/^(cold|softened|melted|warm|ripe)\s+/, "").replace(/^egg$/, "eggs").replace(/^egg (yolk|white)$/, "egg $1s");
+      map.set(key, (map.get(key) || 0) + i.grams * m);
     }
   }
   return [...map].map(([name, grams]) => ({ name, grams })).sort((a, b) => a.name.localeCompare(b.name));
