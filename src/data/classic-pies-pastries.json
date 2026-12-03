@@ -1,0 +1,173 @@
+[
+  {
+    "id": "lemon-tart",
+    "name": "Lemon Tart",
+    "emoji": "🍋",
+    "tags": ["tart", "lemon", "citrus", "pastry", "make ahead", "spring", "dessert"],
+    "totalTime": "about 5 hours (includes chilling and cooling)",
+    "yield": "10 slices, one 23 cm tart",
+    "ingredients": [
+      { "name": "pastry: all-purpose flour", "grams": 200 },
+      { "name": "pastry: powdered sugar", "grams": 60 },
+      { "name": "pastry: salt", "grams": 1.5 },
+      { "name": "pastry: cold unsalted butter, cubed", "grams": 115 },
+      { "name": "pastry: egg yolk", "grams": 20 },
+      { "name": "pastry: cold water", "grams": 15 },
+      { "name": "filling: eggs", "grams": 150 },
+      { "name": "filling: egg yolks", "grams": 40 },
+      { "name": "filling: sugar", "grams": 130 },
+      { "name": "filling: lemon zest", "grams": 8 },
+      { "name": "filling: lemon juice", "grams": 100 },
+      { "name": "filling: heavy cream", "grams": 120 },
+      { "name": "filling: salt", "grams": 0.5 }
+    ],
+    "steps": [
+      { "title": "Make the pastry", "text": "In a stand mixer with the paddle, mix the flour, powdered sugar, salt and cold butter on low speed until the butter is the size of small peas. Add the egg yolk and water and mix just until the dough begins to clump. Press into a disc, wrap and chill.", "time": "1 hour" },
+      { "title": "Line the tin", "text": "Roll the dough out to about 3 mm thick and ease it into a 23 cm tart tin with a removable base, pressing into the corners. Trim the edge and freeze the shell until firm.", "time": "15 min" },
+      { "title": "Blind bake", "text": "Blind bake the shell: line it with parchment, fill with baking weights or dried beans and bake. Remove the weights and bake a little longer until evenly golden. Lower the oven for the filling.", "time": "15 min, then 8-10 min", "temp": "180 °C" },
+      { "title": "Mix the filling", "text": "Whisk the eggs, yolks, sugar and zest until smooth. Whisk in the lemon juice, cream and salt, then strain through a sieve for a silky texture." },
+      { "title": "Bake the tart", "text": "With the shell still on the tray, set it on the oven rack and pour in the filling carefully. Bake until the edges are set and the center still wobbles slightly like jelly.", "time": "25-30 min", "temp": "150 °C" },
+      { "title": "Cool and chill", "text": "Cool at room temperature for 1 hour, then chill until set before slicing.", "time": "3 hours" }
+    ]
+  },
+  {
+    "id": "apple-cinnamon-galette",
+    "name": "Apple Cinnamon Galette",
+    "emoji": "🍎",
+    "tags": ["galette", "tart", "apple", "autumn", "cinnamon", "pastry", "rustic", "fruit"],
+    "totalTime": "about 2 hours 15 minutes (includes chilling)",
+    "yield": "6 slices, one 28 cm galette",
+    "ingredients": [
+      { "name": "pastry: all-purpose flour", "grams": 190 },
+      { "name": "pastry: sugar", "grams": 15 },
+      { "name": "pastry: salt", "grams": 3 },
+      { "name": "pastry: cold unsalted butter, cubed", "grams": 115 },
+      { "name": "pastry: ice water", "grams": 55 },
+      { "name": "filling: apples, thinly sliced", "grams": 600 },
+      { "name": "filling: sugar", "grams": 50 },
+      { "name": "filling: ground cinnamon", "grams": 4 },
+      { "name": "filling: lemon juice", "grams": 15 },
+      { "name": "filling: all-purpose flour", "grams": 15 },
+      { "name": "unsalted butter, to dot the apples", "grams": 15 },
+      { "name": "egg wash (1 egg beaten with 1 tbsp milk)", "grams": 65 },
+      { "name": "sugar, for sprinkling", "grams": 10 }
+    ],
+    "steps": [
+      { "title": "Make the dough", "text": "In a stand mixer with the paddle, mix the flour, sugar, salt and cold butter on low until the butter is in pea-sized pieces. Add the ice water a little at a time until the dough just holds together when pinched. Shape into a disc, wrap and chill.", "time": "1 hour" },
+      { "title": "Prepare the apples", "text": "Toss the sliced apples with the sugar, cinnamon, lemon juice and flour in a large bowl." },
+      { "title": "Roll out", "text": "Heat the oven. Roll the dough on parchment into a rough 32 cm circle, about 4 mm thick.", "temp": "200 °C" },
+      { "title": "Fill and fold", "text": "Pile the apples in the center, leaving a 5 cm border, and dot with the butter. Fold the border up over the fruit, pleating as you go. Brush the pastry with egg wash and sprinkle with sugar." },
+      { "title": "Chill briefly", "text": "Slide the parchment onto a tray and chill so the pastry stays flaky.", "time": "15 min" },
+      { "title": "Bake", "text": "Bake until the crust is deep golden and the apples are tender when pierced with a knife. If the crust darkens too fast, cover loosely with foil.", "time": "45-50 min", "temp": "200 °C" },
+      { "title": "Cool", "text": "Cool on a rack for 20 minutes so the juices thicken before slicing.", "time": "20 min" }
+    ]
+  },
+  {
+    "id": "choux-cream-puffs",
+    "name": "Cream Puffs (Choux)",
+    "emoji": "🥐",
+    "tags": ["choux", "pastry", "cream", "french", "dessert", "party", "whipped cream"],
+    "totalTime": "about 2 hours (includes cooling)",
+    "yield": "12 cream puffs",
+    "ingredients": [
+      { "name": "choux: water", "grams": 120 },
+      { "name": "choux: milk", "grams": 120 },
+      { "name": "choux: unsalted butter", "grams": 90 },
+      { "name": "choux: sugar", "grams": 5 },
+      { "name": "choux: salt", "grams": 2 },
+      { "name": "choux: all-purpose flour", "grams": 140 },
+      { "name": "choux: eggs", "grams": 200 },
+      { "name": "filling: heavy cream, cold", "grams": 300 },
+      { "name": "filling: powdered sugar", "grams": 30 },
+      { "name": "filling: vanilla extract", "grams": 5 },
+      { "name": "powdered sugar, for dusting", "grams": 10 }
+    ],
+    "steps": [
+      { "title": "Cook the paste", "text": "Heat the oven. In a saucepan, bring the water, milk, butter, sugar and salt to a full boil. Take off the heat, add all the flour at once and stir hard until it forms a ball. Return to medium heat and stir for 2 minutes until a thin film forms on the bottom of the pan.", "time": "4 min", "temp": "200 °C" },
+      { "title": "Cool the paste", "text": "Transfer to a stand mixer bowl and beat with the paddle on low for 1 to 2 minutes, until warm but not hot. Hot paste cooks the eggs.", "time": "2 min" },
+      { "title": "Add the eggs", "text": "With the mixer on medium-low, add the eggs a little at a time, mixing until each addition is absorbed. You may not need all of the egg. Stop when the paste is glossy and drops from the paddle in a thick V shape." },
+      { "title": "Pipe", "text": "Spoon the paste into a piping bag with a large round tip. Pipe 12 mounds, about 5 cm wide, onto trays lined with parchment, 5 cm apart. Smooth the peaks with a wet finger." },
+      { "title": "Bake hot", "text": "Bake without opening the oven door. The puffs need that steam to rise.", "time": "20 min", "temp": "200 °C" },
+      { "title": "Bake dry", "text": "Lower the oven and bake until the puffs are deep golden and feel light and hollow. Poke a small hole in the side of each to let the steam out, then leave them in the switched-off oven with the door ajar for 10 minutes to dry out.", "time": "15-20 min", "temp": "180 °C" },
+      { "title": "Cool completely", "text": "Cool on a rack until fully cold, or the cream will melt.", "time": "30 min" },
+      { "title": "Whip and fill", "text": "In a stand mixer with the whisk attachment, whip the filling cream with the powdered sugar and vanilla to stiff peaks. Slice each puff in half, pipe or spoon in the cream, replace the tops and dust with powdered sugar. Serve soon." }
+    ]
+  },
+  {
+    "id": "basque-cheesecake",
+    "name": "Basque Burnt Cheesecake",
+    "emoji": "🍰",
+    "tags": ["cheesecake", "cream cheese", "basque", "burnt", "make ahead", "dessert", "no crust"],
+    "totalTime": "about 6 hours (includes cooling and chilling)",
+    "yield": "8 slices, one 18 cm cake",
+    "ingredients": [
+      { "name": "cream cheese, room temperature", "grams": 400 },
+      { "name": "sugar", "grams": 130 },
+      { "name": "eggs, room temperature", "grams": 150 },
+      { "name": "heavy cream", "grams": 200 },
+      { "name": "all-purpose flour", "grams": 12 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "salt", "grams": 1 }
+    ],
+    "steps": [
+      { "title": "Prepare the pan", "text": "Heat the oven. Wet two large sheets of parchment, crumple them and press them into an 18 cm springform pan (at least 7 cm tall), with the paper standing above the rim. The rustic folds are part of the look.", "temp": "230 °C" },
+      { "title": "Beat the cream cheese", "text": "In a stand mixer with the paddle, beat the cream cheese and sugar on low-medium until completely smooth with no lumps.", "time": "2 min" },
+      { "title": "Add the eggs", "text": "Add the eggs one at a time on low speed, mixing until just combined." },
+      { "title": "Add the cream and flour", "text": "Mix in the cream, vanilla and salt, then sift in the flour. Mix on low only until smooth. Whipping in air would make the cake crack and collapse." },
+      { "title": "Bake", "text": "Pour into the pan and tap on the counter to pop big bubbles. Bake until the top is deeply browned, almost burnt, and the center jiggles like set jelly.", "time": "35-40 min", "temp": "230 °C" },
+      { "title": "Cool", "text": "Cool in the pan at room temperature. The center will sink as it cools, which is normal.", "time": "1 hour" },
+      { "title": "Chill", "text": "Chill until firm. Serve cold or at room temperature.", "time": "4 hours" }
+    ]
+  },
+  {
+    "id": "mini-pavlovas",
+    "name": "Mini Pavlovas with Berries",
+    "emoji": "🍓",
+    "tags": ["meringue", "pavlova", "egg whites", "berries", "summer", "dessert", "whipped cream"],
+    "totalTime": "about 2 hours 30 minutes (includes cooling)",
+    "yield": "8 mini pavlovas",
+    "ingredients": [
+      { "name": "egg whites, room temperature", "grams": 120 },
+      { "name": "sugar", "grams": 200 },
+      { "name": "cornstarch", "grams": 8 },
+      { "name": "white vinegar", "grams": 5 },
+      { "name": "vanilla extract", "grams": 3 },
+      { "name": "salt", "grams": 0.5 },
+      { "name": "topping: heavy cream, cold", "grams": 250 },
+      { "name": "topping: powdered sugar", "grams": 20 },
+      { "name": "topping: mixed berries", "grams": 250 }
+    ],
+    "steps": [
+      { "title": "Whip the whites", "text": "Heat the oven low and line a tray with parchment. In a very clean stand mixer bowl with the whisk attachment, whip the egg whites and salt on medium speed until soft peaks form.", "time": "3 min", "temp": "120 °C" },
+      { "title": "Add the sugar", "text": "With the mixer on medium-high, add the sugar one tablespoon at a time, waiting about 20 seconds between additions. Keep whipping until the meringue is stiff and glossy and you can't feel any grit when you rub a little between your fingers.", "time": "8-10 min" },
+      { "title": "Fold in the extras", "text": "Sift the cornstarch over the meringue and fold in gently with the vinegar and vanilla." },
+      { "title": "Shape", "text": "Dollop 8 mounds onto the tray, spaced well apart, and make a shallow hollow in the center of each with the back of a spoon." },
+      { "title": "Bake low", "text": "Bake at a low temperature so the meringue dries and stays white. The outside should feel crisp and the inside marshmallowy.", "time": "1 hour", "temp": "120 °C" },
+      { "title": "Cool in the oven", "text": "Switch the oven off and leave the pavlovas inside with the door closed until cool. This prevents cracking.", "time": "1 hour" },
+      { "title": "Top", "text": "Whip the topping cream with the powdered sugar to soft peaks. Just before serving, spoon the cream onto the shells and top with berries." }
+    ]
+  },
+  {
+    "id": "parmesan-palmiers",
+    "name": "Parmesan Palmiers",
+    "emoji": "🧀",
+    "tags": ["pastry", "puff pastry", "parmesan", "cheese", "party", "savory", "few ingredients", "beginner"],
+    "totalTime": "about 50 minutes",
+    "yield": "24 palmiers",
+    "ingredients": [
+      { "name": "frozen puff pastry, thawed", "grams": 320 },
+      { "name": "parmesan, finely grated", "grams": 80 },
+      { "name": "Dijon mustard", "grams": 20 },
+      { "name": "black pepper", "grams": 1 }
+    ],
+    "steps": [
+      { "title": "Prepare the pastry", "text": "Heat the oven. Unfold the thawed puff pastry onto a sheet of parchment and smooth it out. Spread it with a thin layer of mustard.", "temp": "200 °C" },
+      { "title": "Add the cheese", "text": "Sprinkle with about two-thirds of the parmesan and the pepper. Press the cheese in lightly with a rolling pin." },
+      { "title": "Fold", "text": "Fold the two long sides toward the center so they meet in the middle, then fold in half again, like closing a book. You will have a long, layered log." },
+      { "title": "Chill", "text": "Wrap and chill the log until firm so it slices cleanly.", "time": "20 min" },
+      { "title": "Slice", "text": "Cut the log into slices about 1 cm thick. Lay them on trays lined with parchment, cut side up, 5 cm apart, and sprinkle with the remaining parmesan." },
+      { "title": "Bake", "text": "Bake until the undersides are golden, then flip each palmier and bake until deep golden and crisp.", "time": "12 min, then 5-8 min", "temp": "200 °C" },
+      { "title": "Cool", "text": "Cool on a rack. They crisp up as they cool.", "time": "10 min" }
+    ]
+  }
+]
