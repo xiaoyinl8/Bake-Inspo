@@ -1,0 +1,318 @@
+[
+  {
+    "id": "vanilla-pound-cake",
+    "name": "Vanilla Pound Cake",
+    "emoji": "🍰",
+    "tags": ["cake", "loaf", "loaf pan", "vanilla", "butter", "classic", "make ahead"],
+    "totalTime": "about 1 hour 30 minutes",
+    "yield": "10 slices, one 23 × 13 cm loaf",
+    "ingredients": [
+      { "name": "unsalted butter, softened", "grams": 226 },
+      { "name": "sugar", "grams": 200 },
+      { "name": "eggs, room temperature", "grams": 200 },
+      { "name": "vanilla extract", "grams": 8 },
+      { "name": "all-purpose flour", "grams": 230 },
+      { "name": "baking powder", "grams": 3 },
+      { "name": "salt", "grams": 3 },
+      { "name": "milk, room temperature", "grams": 60 }
+    ],
+    "steps": [
+      { "title": "Prepare the pan", "text": "Heat the oven. Grease a 23 × 13 cm loaf pan and line it with parchment, leaving an overhang on the long sides.", "temp": "165 °C" },
+      { "title": "Cream the butter and sugar", "text": "In a stand mixer with the paddle, cream the butter and sugar on medium speed until very pale and fluffy. This is where the fine crumb comes from, so don't rush it.", "time": "4-5 min" },
+      { "title": "Add the eggs and vanilla", "text": "With the mixer on medium-low, add the eggs one at a time, mixing until each disappears. Scrape down the bowl and mix in the vanilla. If it looks slightly curdled, it will come back together when the flour goes in." },
+      { "title": "Add the dry ingredients", "text": "Sift the flour, baking powder and salt together. Add to the bowl in three additions, alternating with the milk, starting and ending with flour. Mix on low until just combined, then finish folding by hand." },
+      { "title": "Bake", "text": "Pour the batter into the pan and smooth the top. Bake until golden and a skewer in the center comes out clean. If the top browns too fast, cover loosely with foil.", "time": "55-65 min", "temp": "165 °C" },
+      { "title": "Cool", "text": "Cool in the pan for 15 minutes, then lift out and cool on a rack.", "time": "15 min" }
+    ]
+  },
+  {
+    "id": "brown-butter-banana-bread",
+    "name": "Brown Butter Banana Bread",
+    "emoji": "🍌",
+    "tags": ["bread", "loaf", "loaf pan", "banana", "quick bread", "brown butter", "make ahead", "gift"],
+    "totalTime": "about 1 hour 30 minutes",
+    "yield": "10 slices, one 23 × 13 cm loaf",
+    "ingredients": [
+      { "name": "unsalted butter", "grams": 115 },
+      { "name": "ripe bananas, mashed", "grams": 300 },
+      { "name": "brown sugar", "grams": 130 },
+      { "name": "sugar", "grams": 50 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "all-purpose flour", "grams": 210 },
+      { "name": "baking soda", "grams": 4 },
+      { "name": "ground cinnamon", "grams": 2 },
+      { "name": "salt", "grams": 3 }
+    ],
+    "steps": [
+      { "title": "Brown the butter", "text": "Heat the oven. Melt the butter in a light-colored pan over medium heat, swirling often. It will foam, then turn golden with brown flecks and a nutty smell. Pour it into a bowl, scraping in the brown bits, and cool.", "time": "5-7 min", "temp": "175 °C" },
+      { "title": "Prepare the pan", "text": "Grease a 23 × 13 cm loaf pan and line it with parchment, leaving an overhang on the long sides." },
+      { "title": "Mix the wet ingredients", "text": "Whisk the cooled brown butter with both sugars, the eggs and the vanilla until smooth. Stir in the mashed bananas." },
+      { "title": "Add the dry ingredients", "text": "Whisk the flour, baking soda, cinnamon and salt together. Fold into the banana mixture just until no dry flour is left." },
+      { "title": "Bake", "text": "Scrape the batter into the pan. Bake until a skewer in the center comes out clean. If the top browns too quickly, cover loosely with foil.", "time": "55-65 min", "temp": "175 °C" },
+      { "title": "Cool", "text": "Cool in the pan for 10 minutes, then lift out and cool on a rack before slicing.", "time": "10 min" }
+    ]
+  },
+  {
+    "id": "vanilla-cupcakes",
+    "name": "Vanilla Cupcakes with Buttercream",
+    "emoji": "🧁",
+    "tags": ["cupcake", "vanilla", "frosting", "buttercream", "birthday", "party", "kid friendly"],
+    "totalTime": "about 1 hour 15 minutes (includes cooling)",
+    "yield": "12 cupcakes",
+    "ingredients": [
+      { "name": "unsalted butter, softened", "grams": 115 },
+      { "name": "sugar", "grams": 150 },
+      { "name": "eggs, room temperature", "grams": 100 },
+      { "name": "vanilla extract", "grams": 8 },
+      { "name": "all-purpose flour", "grams": 190 },
+      { "name": "baking powder", "grams": 6 },
+      { "name": "salt", "grams": 2 },
+      { "name": "milk, room temperature", "grams": 120 },
+      { "name": "frosting: unsalted butter, softened", "grams": 170 },
+      { "name": "frosting: powdered sugar", "grams": 300 },
+      { "name": "frosting: milk", "grams": 30 },
+      { "name": "frosting: vanilla extract", "grams": 5 },
+      { "name": "frosting: salt", "grams": 1 }
+    ],
+    "steps": [
+      { "title": "Prepare the tin", "text": "Heat the oven. Line a 12-cup muffin tin with paper liners.", "temp": "175 °C" },
+      { "title": "Cream the butter and sugar", "text": "In a stand mixer with the paddle, cream the butter and sugar on medium speed until pale and fluffy.", "time": "3 min" },
+      { "title": "Add the eggs and vanilla", "text": "Add the eggs one at a time, mixing well after each, then the vanilla." },
+      { "title": "Add the dry ingredients and milk", "text": "Whisk the flour, baking powder and salt together. Add to the mixer in three additions, alternating with the milk, starting and ending with flour. Mix on low just until smooth." },
+      { "title": "Fill and bake", "text": "Fill each liner about two-thirds full (roughly 60 g of batter). Bake until the tops spring back when pressed and a toothpick comes out clean.", "time": "18-22 min", "temp": "175 °C" },
+      { "title": "Cool completely", "text": "Cool in the tin for 5 minutes, then move to a rack. They must be fully cool before frosting or the buttercream will melt.", "time": "30 min" },
+      { "title": "Make the buttercream", "text": "Beat the frosting butter with the paddle until very pale. Add the powdered sugar on low speed, then beat on medium-high until fluffy. Beat in the milk, vanilla and salt.", "time": "4 min" },
+      { "title": "Frost", "text": "Pipe or spread the buttercream over the cooled cupcakes." }
+    ]
+  },
+  {
+    "id": "lemon-blueberry-muffins",
+    "name": "Lemon Blueberry Muffins",
+    "emoji": "🫐",
+    "tags": ["muffin", "lemon", "blueberry", "berries", "citrus", "breakfast", "beginner", "spring"],
+    "totalTime": "about 40 minutes",
+    "yield": "12 muffins",
+    "ingredients": [
+      { "name": "all-purpose flour", "grams": 280 },
+      { "name": "sugar", "grams": 150 },
+      { "name": "baking powder", "grams": 10 },
+      { "name": "salt", "grams": 3 },
+      { "name": "lemon zest", "grams": 8 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "milk", "grams": 180 },
+      { "name": "unsalted butter, melted and cooled", "grams": 85 },
+      { "name": "lemon juice", "grams": 30 },
+      { "name": "vanilla extract", "grams": 4 },
+      { "name": "blueberries", "grams": 180 }
+    ],
+    "steps": [
+      { "title": "Prepare the tin", "text": "Heat the oven. Line a 12-cup muffin tin with paper liners.", "temp": "190 °C" },
+      { "title": "Mix the dry ingredients", "text": "In a large bowl, rub the lemon zest into the sugar with your fingers until fragrant. Whisk in the flour, baking powder and salt." },
+      { "title": "Mix the wet ingredients", "text": "In a second bowl, whisk the eggs, milk, melted butter, lemon juice and vanilla until combined." },
+      { "title": "Combine", "text": "Pour the wet mixture into the dry and fold with a spatula just until no dry flour is left. A few lumps are fine, and overmixing makes tough muffins. Gently fold in the blueberries." },
+      { "title": "Fill and bake", "text": "Divide the batter among the liners, filling them to the top. Bake until golden and a toothpick comes out clean.", "time": "20-24 min", "temp": "190 °C" },
+      { "title": "Cool", "text": "Cool in the tin for 5 minutes, then move to a rack.", "time": "5 min" }
+    ]
+  },
+  {
+    "id": "chocolate-lava-cakes",
+    "name": "Chocolate Lava Cakes",
+    "emoji": "🍫",
+    "tags": ["cake", "chocolate", "individual", "dessert", "date night", "make ahead", "ramekin"],
+    "totalTime": "about 30 minutes",
+    "yield": "4 cakes in 180 ml ramekins",
+    "ingredients": [
+      { "name": "dark chocolate, chopped", "grams": 115 },
+      { "name": "unsalted butter", "grams": 60 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "egg yolks", "grams": 40 },
+      { "name": "sugar", "grams": 50 },
+      { "name": "all-purpose flour", "grams": 20 },
+      { "name": "salt", "grams": 1.5 },
+      { "name": "unsalted butter, for the ramekins", "grams": 10 },
+      { "name": "cocoa powder, for the ramekins", "grams": 5 }
+    ],
+    "steps": [
+      { "title": "Prepare the ramekins", "text": "Heat the oven. Butter four 180 ml ramekins thoroughly, dust them with cocoa and tap out the extra. Stand them on a tray.", "temp": "220 °C" },
+      { "title": "Melt the chocolate", "text": "Melt the chocolate and butter together in 30-second bursts in the microwave, stirring in between, or in a bowl over barely simmering water. Stir until smooth and let it cool slightly." },
+      { "title": "Whip the eggs", "text": "In a stand mixer with the whisk attachment, whip the eggs, yolks, sugar and salt on high speed until thick and pale. It should fall from the whisk in a ribbon that stays on the surface for a moment.", "time": "4-5 min" },
+      { "title": "Fold", "text": "Fold the melted chocolate into the eggs, then fold in the flour until no streaks remain. Divide among the ramekins. You can chill them now for up to 1 day." },
+      { "title": "Bake", "text": "Bake until the edges are set but the centers still jiggle. If baking from the fridge, add a minute or two.", "time": "10-12 min", "temp": "220 °C" },
+      { "title": "Unmold and serve", "text": "Rest for 1 minute, run a thin knife around each cake, then turn out onto a plate. Serve right away, while the center is still molten.", "time": "1 min" }
+    ]
+  },
+  {
+    "id": "almond-financiers",
+    "name": "Almond Financiers",
+    "emoji": "🌰",
+    "tags": ["cake", "almond", "brown butter", "french", "small", "gift", "egg whites"],
+    "totalTime": "about 1 hour (includes resting)",
+    "yield": "12 small cakes",
+    "ingredients": [
+      { "name": "unsalted butter", "grams": 125 },
+      { "name": "almond flour", "grams": 90 },
+      { "name": "powdered sugar", "grams": 130 },
+      { "name": "all-purpose flour", "grams": 40 },
+      { "name": "egg whites", "grams": 150 },
+      { "name": "salt", "grams": 1 },
+      { "name": "vanilla extract", "grams": 3 },
+      { "name": "unsalted butter, for the moulds", "grams": 10 }
+    ],
+    "steps": [
+      { "title": "Brown the butter", "text": "Melt the butter in a light-colored pan over medium heat, swirling often, until golden with a nutty smell. Pour into a bowl and cool for 10 minutes.", "time": "5-6 min" },
+      { "title": "Mix the dry ingredients", "text": "Sift the almond flour, powdered sugar, all-purpose flour and salt into a large bowl." },
+      { "title": "Add the whites and butter", "text": "Whisk the egg whites and vanilla into the dry ingredients until smooth. Whisk in the browned butter in a steady stream until the batter is glossy." },
+      { "title": "Rest the batter", "text": "Cover and chill. Resting gives the financiers a better texture, and the batter keeps 2 days chilled.", "time": "30 min" },
+      { "title": "Fill the moulds", "text": "Heat the oven. Butter 12 financier moulds or a mini muffin tin and fill them about three-quarters full.", "temp": "200 °C" },
+      { "title": "Bake", "text": "Bake until the edges are deep golden and the centers spring back.", "time": "12-15 min", "temp": "200 °C" },
+      { "title": "Unmold", "text": "Rest for 5 minutes, then turn out onto a rack.", "time": "5 min" }
+    ]
+  },
+  {
+    "id": "matcha-madeleines",
+    "name": "Matcha Madeleines",
+    "emoji": "🍵",
+    "tags": ["tea time", "matcha", "madeleine", "small", "french", "gift", "make ahead"],
+    "totalTime": "about 1 hour 30 minutes (mostly chilling)",
+    "yield": "12 madeleines",
+    "ingredients": [
+      { "name": "eggs", "grams": 100 },
+      { "name": "sugar", "grams": 80 },
+      { "name": "honey", "grams": 15 },
+      { "name": "all-purpose flour", "grams": 100 },
+      { "name": "matcha powder", "grams": 6 },
+      { "name": "baking powder", "grams": 3 },
+      { "name": "salt", "grams": 1.5 },
+      { "name": "unsalted butter, melted and cooled", "grams": 100 },
+      { "name": "unsalted butter, for the pan", "grams": 10 }
+    ],
+    "steps": [
+      { "title": "Whip the eggs", "text": "In a stand mixer with the whisk attachment, whip the eggs, sugar and honey on medium-high speed until pale, thick and doubled in volume.", "time": "3-4 min" },
+      { "title": "Fold in the dry ingredients", "text": "Sift the flour, matcha, baking powder and salt over the eggs. Fold gently with a spatula until just combined." },
+      { "title": "Fold in the butter", "text": "Fold in the cooled melted butter until the batter is smooth and glossy." },
+      { "title": "Chill the batter", "text": "Cover and chill. A cold batter hitting a hot oven is what makes the signature hump, so don't skip this.", "time": "1 hour" },
+      { "title": "Fill the pan", "text": "Heat the oven. Butter a madeleine pan well and spoon in the batter, filling each shell about three-quarters full without spreading it.", "temp": "200 °C" },
+      { "title": "Bake", "text": "Bake until the edges are golden and the centers have puffed up with a hump.", "time": "9-11 min", "temp": "200 °C" },
+      { "title": "Unmold", "text": "Tap the pan on the counter and turn the madeleines out right away so they don't steam. Best eaten warm." }
+    ]
+  },
+  {
+    "id": "cinnamon-rolls",
+    "name": "Cinnamon Rolls with Cream Cheese Icing",
+    "emoji": "🌀",
+    "tags": ["roll", "cinnamon", "yeast", "breakfast", "make ahead", "holiday", "cream cheese", "weekend"],
+    "totalTime": "about 3 hours 15 minutes (includes rising)",
+    "yield": "12 rolls",
+    "ingredients": [
+      { "name": "all-purpose flour", "grams": 500 },
+      { "name": "sugar", "grams": 60 },
+      { "name": "instant yeast", "grams": 7 },
+      { "name": "salt", "grams": 6 },
+      { "name": "milk, warm (about 40 °C)", "grams": 240 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "unsalted butter, softened", "grams": 70 },
+      { "name": "filling: unsalted butter, softened", "grams": 60 },
+      { "name": "filling: brown sugar", "grams": 150 },
+      { "name": "filling: ground cinnamon", "grams": 12 },
+      { "name": "icing: cream cheese, softened", "grams": 115 },
+      { "name": "icing: unsalted butter, softened", "grams": 55 },
+      { "name": "icing: powdered sugar", "grams": 120 },
+      { "name": "icing: milk", "grams": 15 },
+      { "name": "icing: vanilla extract", "grams": 3 }
+    ],
+    "steps": [
+      { "title": "Mix the dough", "text": "In a stand mixer bowl, combine the warm milk, yeast, sugar, eggs and butter. Add the flour and salt. Mix with the dough hook on low until it comes together." },
+      { "title": "Knead", "text": "Knead on medium-low speed until the dough is smooth, elastic and pulls cleanly from the bowl. It should pass the windowpane test: a small piece stretches thin enough to see light through without tearing.", "time": "8-10 min" },
+      { "title": "First rise", "text": "Put the dough in a lightly oiled bowl, cover and leave somewhere warm until doubled in size.", "time": "1 hour 15 min" },
+      { "title": "Roll out", "text": "Roll the dough on a lightly floured surface into a rectangle about 30 × 40 cm. Spread with the soft filling butter, leaving a 1 cm border on one long edge. Mix the brown sugar and cinnamon and sprinkle it evenly over the butter." },
+      { "title": "Shape", "text": "Roll up tightly from the long side without a border, finishing with the seam down. Cut into 12 equal slices with a sharp knife or unflavored dental floss. Arrange in a buttered 23 × 33 cm pan, cut side up." },
+      { "title": "Second rise", "text": "Cover and let the rolls puff up until they touch each other. For an easy morning, chill them overnight and let them come to room temperature before baking.", "time": "45 min" },
+      { "title": "Bake", "text": "Heat the oven. Bake until golden on top and cooked through. If the tops brown too quickly, cover loosely with foil.", "time": "22-25 min", "temp": "180 °C" },
+      { "title": "Ice", "text": "While the rolls bake, beat the cream cheese and icing butter with the paddle until smooth. Beat in the powdered sugar, milk and vanilla. Spread over the warm rolls." }
+    ]
+  },
+  {
+    "id": "brioche-loaf",
+    "name": "Brioche Loaf",
+    "emoji": "🍞",
+    "tags": ["bread", "loaf", "loaf pan", "enriched", "yeast", "butter", "weekend", "make ahead"],
+    "totalTime": "about 5 hours (includes rising and chilling)",
+    "yield": "1 loaf, 23 × 13 cm pan",
+    "ingredients": [
+      { "name": "bread flour", "grams": 500 },
+      { "name": "sugar", "grams": 60 },
+      { "name": "salt", "grams": 8 },
+      { "name": "instant yeast", "grams": 7 },
+      { "name": "eggs", "grams": 250 },
+      { "name": "milk, cold", "grams": 50 },
+      { "name": "unsalted butter, softened and cubed", "grams": 250 },
+      { "name": "egg wash (1 egg beaten with 1 tbsp milk)", "grams": 65 }
+    ],
+    "steps": [
+      { "title": "Mix the dough", "text": "In a stand mixer bowl, combine the flour, sugar, salt and yeast. Add the eggs and milk. With the dough hook on medium-low, mix until the dough pulls away from the sides of the bowl.", "time": "8 min" },
+      { "title": "Add the butter", "text": "With the mixer running, add the butter a few cubes at a time, waiting about a minute between additions so it blends in. The dough will look wet and messy at first, but keep going." },
+      { "title": "Knead", "text": "Keep kneading on medium-low until the dough is smooth, shiny and passes the windowpane test: a small piece stretches thin enough to see light through.", "time": "8-10 min" },
+      { "title": "First rise", "text": "Transfer to a lightly oiled bowl, cover and leave at room temperature until puffy.", "time": "1 hour" },
+      { "title": "Chill", "text": "Chill the dough. Cold brioche dough is much easier to shape, and it can stay in the fridge overnight.", "time": "1 hour" },
+      { "title": "Shape", "text": "Divide the dough into 8 equal pieces (about 120 g each). Roll each into a tight ball and place them in a greased 23 × 13 cm loaf pan in two rows." },
+      { "title": "Second rise", "text": "Cover and leave in a warm place until the dough rises just over the rim of the pan.", "time": "1 hour 15 min" },
+      { "title": "Bake", "text": "Heat the oven. Brush the top with egg wash. Bake until deep golden brown, covering loosely with foil after 20 minutes if it browns too fast.", "time": "35-40 min", "temp": "180 °C" },
+      { "title": "Cool", "text": "Cool in the pan for 10 minutes, then turn out onto a rack and cool completely before slicing.", "time": "10 min" }
+    ]
+  },
+  {
+    "id": "classic-scones",
+    "name": "Classic Scones",
+    "emoji": "🫖",
+    "tags": ["scone", "british", "tea time", "breakfast", "beginner", "quick bread"],
+    "totalTime": "about 45 minutes",
+    "yield": "8 scones",
+    "ingredients": [
+      { "name": "all-purpose flour", "grams": 300 },
+      { "name": "sugar", "grams": 50 },
+      { "name": "baking powder", "grams": 14 },
+      { "name": "salt", "grams": 3 },
+      { "name": "cold unsalted butter, cubed", "grams": 115 },
+      { "name": "egg", "grams": 50 },
+      { "name": "heavy cream, cold", "grams": 120 },
+      { "name": "heavy cream, for brushing", "grams": 15 }
+    ],
+    "steps": [
+      { "title": "Mix the dry ingredients", "text": "Heat the oven. Whisk the flour, sugar, baking powder and salt together in a large bowl.", "temp": "200 °C" },
+      { "title": "Rub in the butter", "text": "Add the cold butter and rub it into the flour with your fingertips, working quickly, until the pieces are the size of small peas. Cold butter is what makes scones rise and flake." },
+      { "title": "Add the liquid", "text": "Whisk the egg and cream together. Pour into the bowl and stir with a fork until a shaggy dough forms." },
+      { "title": "Shape", "text": "Tip onto a lightly floured surface and fold the dough over on itself 3 or 4 times, just until it holds together. Pat into a 3 cm thick circle and cut into 8 wedges." },
+      { "title": "Chill", "text": "Place the wedges on a tray lined with parchment and chill so the butter firms up again.", "time": "15 min" },
+      { "title": "Bake", "text": "Brush the tops with cream. Bake until risen and golden.", "time": "15-18 min", "temp": "200 °C" },
+      { "title": "Serve", "text": "Cool for 10 minutes on a rack and serve warm with jam and cream." }
+    ]
+  },
+  {
+    "id": "focaccia",
+    "name": "Olive Oil Focaccia",
+    "emoji": "🫓",
+    "tags": ["bread", "yeast", "focaccia", "italian", "olive oil", "savory", "beginner", "weekend"],
+    "totalTime": "about 3 hours 15 minutes (includes rising)",
+    "yield": "12 squares, one 25 × 35 cm pan",
+    "ingredients": [
+      { "name": "bread flour", "grams": 500 },
+      { "name": "warm water", "grams": 400 },
+      { "name": "instant yeast", "grams": 4 },
+      { "name": "salt", "grams": 10 },
+      { "name": "olive oil, in the dough", "grams": 30 },
+      { "name": "olive oil, for the pan and the top", "grams": 60 },
+      { "name": "flaky sea salt", "grams": 4 },
+      { "name": "fresh rosemary", "grams": 4 }
+    ],
+    "steps": [
+      { "title": "Mix the dough", "text": "In a stand mixer bowl, combine the flour, water, yeast, salt and the 30 g of oil. With the dough hook on low, mix for 2 minutes until shaggy, then turn to medium until the dough is stretchy and clings to the hook. It will be very wet, and that is right.", "time": "6-7 min" },
+      { "title": "First rise", "text": "Scrape the dough into an oiled bowl, cover and leave somewhere warm until doubled. For deeper flavor, rise it in the fridge overnight (12 to 18 hours) instead.", "time": "1 hour 30 min" },
+      { "title": "Pan the dough", "text": "Pour 40 g of the pan oil into a 25 × 35 cm tray. Tip in the dough and turn it once to coat. Gently stretch it toward the corners. If it springs back, rest it for 10 minutes and try again." },
+      { "title": "Second rise", "text": "Cover and leave until the dough is puffy and jiggly.", "time": "45 min" },
+      { "title": "Dimple and top", "text": "Heat the oven. With oiled fingers, press deep dimples all over the dough. Drizzle with the remaining oil, then scatter the flaky salt and rosemary.", "temp": "220 °C" },
+      { "title": "Bake", "text": "Bake until deep golden and crisp at the edges.", "time": "22-26 min", "temp": "220 °C" },
+      { "title": "Cool", "text": "Slide out of the pan onto a rack and cool for 10 minutes before cutting.", "time": "10 min" }
+    ]
+  }
+]
