@@ -1,0 +1,160 @@
+[
+  {
+    "id": "chocolate-chip-cookies",
+    "name": "Chocolate Chip Cookies",
+    "emoji": "🍪",
+    "tags": ["cookie", "chocolate", "chocolate chip", "classic", "beginner", "make ahead", "kid friendly"],
+    "totalTime": "about 1 hour",
+    "yield": "20 cookies",
+    "ingredients": [
+      { "name": "unsalted butter, softened", "grams": 225 },
+      { "name": "brown sugar", "grams": 150 },
+      { "name": "sugar", "grams": 100 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "vanilla extract", "grams": 8 },
+      { "name": "all-purpose flour", "grams": 300 },
+      { "name": "baking soda", "grams": 4 },
+      { "name": "salt", "grams": 5 },
+      { "name": "chocolate chips or chopped chocolate", "grams": 300 }
+    ],
+    "steps": [
+      { "title": "Cream the butter and sugars", "text": "In a stand mixer with the paddle, cream the butter, brown sugar and sugar on medium speed until pale and fluffy, scraping down the bowl once.", "time": "3 min" },
+      { "title": "Add the eggs and vanilla", "text": "Add the eggs one at a time, mixing until each is combined, then the vanilla. The mixture should look glossy and smooth." },
+      { "title": "Add the dry ingredients", "text": "Whisk the flour, baking soda and salt together in a separate bowl. Add to the mixer on low speed and mix until only a few streaks of flour remain, then fold in the chocolate by hand." },
+      { "title": "Chill the dough", "text": "Cover the bowl and chill. This keeps the cookies thick and deepens the flavor. You can skip it if you're short on time, but the cookies will spread more.", "time": "30 min" },
+      { "title": "Scoop", "text": "Heat the oven. Scoop 45 g balls of dough (about 2 tablespoons) onto trays lined with parchment, 5 cm apart." },
+      { "title": "Bake", "text": "Bake until the edges are golden and the centers still look slightly soft. They firm up as they cool.", "time": "10-12 min", "temp": "180 °C" },
+      { "title": "Cool", "text": "Let the cookies rest on the tray for 5 minutes, then move them to a rack.", "time": "5 min" }
+    ]
+  },
+  {
+    "id": "oatmeal-raisin-cookies",
+    "name": "Oatmeal Raisin Cookies",
+    "emoji": "🍪",
+    "tags": ["cookie", "oats", "raisin", "chewy", "cinnamon", "spice", "classic", "make ahead"],
+    "totalTime": "about 50 minutes",
+    "yield": "20 cookies",
+    "ingredients": [
+      { "name": "unsalted butter, softened", "grams": 170 },
+      { "name": "brown sugar", "grams": 200 },
+      { "name": "sugar", "grams": 50 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "vanilla extract", "grams": 8 },
+      { "name": "all-purpose flour", "grams": 190 },
+      { "name": "baking soda", "grams": 4 },
+      { "name": "salt", "grams": 4 },
+      { "name": "ground cinnamon", "grams": 5 },
+      { "name": "rolled oats", "grams": 270 },
+      { "name": "raisins", "grams": 150 }
+    ],
+    "steps": [
+      { "title": "Cream the butter and sugars", "text": "In a stand mixer with the paddle, cream the butter, brown sugar and sugar on medium speed until light and fluffy.", "time": "3 min" },
+      { "title": "Add the eggs and vanilla", "text": "Mix in the eggs one at a time, then the vanilla, scraping down the bowl." },
+      { "title": "Add the dry ingredients", "text": "Whisk the flour, baking soda, salt and cinnamon together. Add to the mixer on low speed and mix just until combined." },
+      { "title": "Add the oats and raisins", "text": "Mix in the oats and raisins on low speed until evenly spread through the dough. The dough will be soft and sticky." },
+      { "title": "Chill", "text": "Cover and chill so the cookies stay thick and chewy.", "time": "20 min" },
+      { "title": "Scoop", "text": "Heat the oven. Scoop 50 g balls of dough onto trays lined with parchment, 5 cm apart, and press each one down lightly." },
+      { "title": "Bake", "text": "Bake until the edges are golden and the centers look just set. Cool on the tray for 5 minutes before moving to a rack.", "time": "11-13 min", "temp": "175 °C" }
+    ]
+  },
+  {
+    "id": "jam-thumbprint-cookies",
+    "name": "Jam Thumbprint Cookies",
+    "emoji": "🍪",
+    "tags": ["cookie", "jam", "buttery", "gift", "holiday", "tea time"],
+    "totalTime": "about 1 hour",
+    "yield": "24 cookies",
+    "ingredients": [
+      { "name": "unsalted butter, softened", "grams": 170 },
+      { "name": "sugar", "grams": 100 },
+      { "name": "egg yolks", "grams": 40 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "all-purpose flour", "grams": 240 },
+      { "name": "salt", "grams": 2 },
+      { "name": "raspberry or apricot jam", "grams": 150 }
+    ],
+    "steps": [
+      { "title": "Cream the butter and sugar", "text": "In a stand mixer with the paddle, cream the butter and sugar on medium speed until pale and fluffy.", "time": "3 min" },
+      { "title": "Add the yolks and vanilla", "text": "Mix in the egg yolks one at a time, then the vanilla." },
+      { "title": "Add the flour", "text": "Add the flour and salt and mix on low speed just until a soft dough forms." },
+      { "title": "Chill", "text": "Chill the dough until it is firm enough to roll without sticking.", "time": "20 min" },
+      { "title": "Shape and make the wells", "text": "Heat the oven. Roll the dough into 20 g balls and place them on trays lined with parchment, 4 cm apart. Press the center of each with your thumb or the back of a small spoon to make a well. If the edges crack, pinch them back together." },
+      { "title": "Fill and bake", "text": "Spoon about 6 g of jam into each well. Bake until the edges are just golden.", "time": "14-16 min", "temp": "175 °C" },
+      { "title": "Cool", "text": "Cool on the tray for 10 minutes. The jam is very hot at first.", "time": "10 min" }
+    ]
+  },
+  {
+    "id": "coconut-macaroons",
+    "name": "Coconut Macaroons",
+    "emoji": "🥥",
+    "tags": ["cookie", "coconut", "chewy", "egg whites", "no flour", "few ingredients", "gift"],
+    "totalTime": "about 40 minutes",
+    "yield": "16 macaroons",
+    "ingredients": [
+      { "name": "sweetened shredded coconut", "grams": 300 },
+      { "name": "sweetened condensed milk", "grams": 200 },
+      { "name": "egg whites", "grams": 60 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "salt", "grams": 1.5 }
+    ],
+    "steps": [
+      { "title": "Whip the egg whites", "text": "Heat the oven. In a stand mixer with the whisk attachment, whip the egg whites with the salt on medium-high speed until stiff peaks form.", "time": "3-4 min", "temp": "175 °C" },
+      { "title": "Mix the coconut", "text": "In a large bowl, stir the coconut, condensed milk and vanilla together until evenly coated." },
+      { "title": "Fold", "text": "Fold the whipped whites into the coconut mixture in two additions, keeping as much air as you can." },
+      { "title": "Shape", "text": "Scoop 30 g mounds (about 2 tablespoons), pressing each one together in the scoop, onto trays lined with parchment, 3 cm apart." },
+      { "title": "Bake", "text": "Bake until the tips and edges are deep golden.", "time": "18-22 min", "temp": "175 °C" },
+      { "title": "Cool", "text": "Cool on the tray for 10 minutes before moving them. They stick if lifted while hot.", "time": "10 min" }
+    ]
+  },
+  {
+    "id": "peanut-butter-cookies",
+    "name": "Peanut Butter Cookies",
+    "emoji": "🥜",
+    "tags": ["cookie", "peanut", "peanut butter", "no flour", "one bowl", "beginner", "kid friendly"],
+    "totalTime": "about 25 minutes",
+    "yield": "16 cookies",
+    "ingredients": [
+      { "name": "creamy peanut butter", "grams": 260 },
+      { "name": "sugar", "grams": 100 },
+      { "name": "brown sugar", "grams": 100 },
+      { "name": "egg", "grams": 50 },
+      { "name": "baking soda", "grams": 3 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "salt", "grams": 1.5 }
+    ],
+    "steps": [
+      { "title": "Mix", "text": "Heat the oven. In a stand mixer with the paddle, mix everything on low speed for 1 to 2 minutes until it comes together into a soft, thick dough.", "temp": "175 °C" },
+      { "title": "Scoop", "text": "Scoop 30 g balls onto trays lined with parchment, 5 cm apart." },
+      { "title": "Press", "text": "Press each ball down with a fork twice, in opposite directions, to make the crisscross pattern. Dip the fork in sugar if it sticks." },
+      { "title": "Bake", "text": "Bake until the edges are set and the tops look dry. They will seem underdone, but they firm up as they cool.", "time": "10-12 min", "temp": "175 °C" },
+      { "title": "Cool", "text": "Leave on the tray for 10 minutes. These cookies are fragile until they cool.", "time": "10 min" }
+    ]
+  },
+  {
+    "id": "fudgy-brownies",
+    "name": "Fudgy Brownies",
+    "emoji": "🍫",
+    "tags": ["brownie", "chocolate", "cocoa", "fudgy", "beginner", "make ahead", "kid friendly"],
+    "totalTime": "about 1 hour 15 minutes (includes cooling)",
+    "yield": "16 squares, one 20 cm pan",
+    "ingredients": [
+      { "name": "unsalted butter", "grams": 115 },
+      { "name": "dark chocolate, chopped", "grams": 115 },
+      { "name": "sugar", "grams": 150 },
+      { "name": "brown sugar", "grams": 50 },
+      { "name": "eggs", "grams": 100 },
+      { "name": "vanilla extract", "grams": 5 },
+      { "name": "all-purpose flour", "grams": 65 },
+      { "name": "cocoa powder", "grams": 30 },
+      { "name": "salt", "grams": 2.5 }
+    ],
+    "steps": [
+      { "title": "Prepare the pan", "text": "Heat the oven. Line a 20 cm square pan with parchment, leaving an overhang on two sides to lift the brownies out.", "temp": "175 °C" },
+      { "title": "Melt the chocolate and butter", "text": "Melt the butter and chocolate together in a heatproof bowl set over a pan of barely simmering water (a double boiler), stirring until smooth. Take it off the heat and let it cool for 5 minutes.", "time": "5 min" },
+      { "title": "Add the sugars and eggs", "text": "Whisk in both sugars, then the eggs one at a time and the vanilla. Keep whisking for a full minute until the batter looks thick and glossy. This is what makes the crackly top." },
+      { "title": "Add the dry ingredients", "text": "Sift the flour, cocoa and salt over the batter and fold in until just combined. Stop as soon as no dry streaks remain." },
+      { "title": "Bake", "text": "Spread the batter in the pan. Bake until a toothpick comes out with a few moist crumbs, not wet batter.", "time": "25-28 min", "temp": "175 °C" },
+      { "title": "Cool before cutting", "text": "Cool completely in the pan. For clean squares, chill for 20 minutes first, then lift out with the parchment and cut with a hot, wiped knife.", "time": "1 hour" }
+    ]
+  }
+]
