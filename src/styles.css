@@ -453,3 +453,66 @@ ul.checklist .amt-input:focus-visible { outline: 3px solid var(--butter, #f3d27a
   .ing-head { display: none; }
   ul.checklist .amt-input { border: 0; background: none; width: auto !important; padding: 0 !important; }
 }
+
+.ing-head, ul.checklist.ing-list li.ing-row { display: grid; grid-template-columns: 1fr 9.5em; align-items: center; gap: 10px; }
+.ing-head { padding: 0 14px; margin: 8px 0 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.7; }
+.ing-head span:last-child { text-align: right; }
+ul.checklist.ing-list li.ing-row label.ing-orig { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ing-your { display: flex; justify-content: flex-end; }
+.ing-your .amt { display: inline-flex; align-items: center; gap: 4px; }
+ul.checklist .amt-input { width: 6.5em !important; min-width: 0 !important; height: auto !important; min-height: 44px; padding: 4px 10px !important; font: inherit; font-weight: 700; text-align: right; color: var(--ink, #2b1a10); background: var(--bg, #fffaf0); border: 2px solid var(--pistachio, #d9a96a); border-radius: 12px !important; -webkit-appearance: textfield; appearance: textfield; }
+.ing-your .unit { font-weight: 700; }
+
+/* ===== Show ingredients in Cook mode ===== */
+.cook-ings-btn { align-self: flex-start; margin: 4px 0 8px; }
+.cook-ings {
+  width: 100%;
+  max-height: 38vh;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 2px solid var(--pistachio, #d9a96a);
+  border-radius: 14px;
+  background: var(--bg, #fffaf0);
+  text-align: left;
+}
+.cook-ings ul { list-style: none; margin: 0; padding: 0; }
+.cook-ings li { padding: 5px 0; border-bottom: 1px dotted rgba(120, 90, 60, 0.35); }
+.cook-ings li:last-child { border-bottom: 0; }
+
+/* ===== Print: one tidy recipe card ===== */
+.print-only { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .print-only { display: block; }
+  .print-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #999; font-size: 0.8rem; color: #444; }
+  .recipe { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .rhead { border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
+  .rhead-icon { width: 44px !important; height: 44px !important; }
+  .stats { display: flex; gap: 24px; }
+  h3 { margin: 16px 0 6px; font-size: 1.1rem; }
+  /* ingredients: one column when unscaled, two columns (original + your amount) when scaled */
+  .ing-head.scaled { display: grid !important; border-bottom: 1px solid #000; padding: 0 0 4px; margin: 4px 0; opacity: 1; }
+  .ing-head:not(.scaled) { display: none !important; }
+  ul.checklist.ing-list li.ing-row {
+    background: none !important; border-radius: 0 !important; padding: 4px 0 !important;
+    border-bottom: 1px dotted #999; break-inside: avoid;
+  }
+  ul.checklist.ing-list:not(.scaled) li.ing-row { grid-template-columns: 1fr !important; }
+  ul.checklist.ing-list:not(.scaled) .ing-your { display: none; }
+  .step { break-inside: avoid; }
+  .term { border: 0 !important; text-decoration: none !important; color: inherit !important; background: none !important; }
+  .gloss-def { display: none !important; }
+  .store { break-inside: avoid; }
+}
+ul.checklist.ing-list label.ing-orig input[type=checkbox]{flex:none}
+@media print {
+  ul.checklist .amt-input {
+    border: 0 !important; background: none !important; width: auto !important; min-height: 0 !important;
+    padding: 0 !important; text-align: right; -moz-appearance: textfield; appearance: textfield;
+  }
+  ul.checklist .amt-input::-webkit-inner-spin-button, ul.checklist .amt-input::-webkit-outer-spin-button { display: none; }
+  .ing-your .amt { gap: 2px; }
+}
