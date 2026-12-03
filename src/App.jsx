@@ -6,7 +6,7 @@ import { MOODS } from "./moods.js";
 import { glossify } from "./glossary.js";
 import {
   DIET_FILTERS, fmtAmount, substitutionsFor, seasonName, seasonalRecipes,
-  suggestRecipes, combine, dailyPick, LEFTOVERS, related,
+  suggestRecipes, combine, dailyPick, LEFTOVERS, related, searchRecipes,
 } from "./extras.js";
 
 // Change this to your repo's issues page (or a mailto: link) so visitors can report wrong amounts
@@ -55,6 +55,11 @@ function useStored(key, initial) {
   useEffect(() => { store.set(key, v); }, [key, v]);
   return [v, setV];
 }
+
+// The shopping list remembers how much each recipe was scaled. Older saved lists held plain ids.
+const normCart = (e) => (typeof e === "string" ? { id: e, mult: 1 } : { id: e.id, mult: e.mult > 0 ? e.mult : 1 });
+const UNIT_NEXT = { g: "cups", cups: "oz", oz: "g" };
+const UNIT_LABEL = { g: "Grams", cups: "Cups", oz: "Oz" };
 
 const minutesOf = (r) => {
   const h = /(\d+)\s*hour/.exec(r.totalTime);
@@ -115,23 +120,6 @@ const PANTRY = [
 ];
 const ASSUMED = /\bsalt\b|\bwater\b/i; // never counted as missing
 const cleanName = (n) => n.replace(/^[a-z ]+:\s*/i, "").replace(/\s*\(.*?\)/g, "");
-
-const tokenize = (q) =>
-  q.toLowerCase().split(/[,\s]+/).map((t) => t.trim()).filter(Boolean)
-    .map((t) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t));
-
-function searchRecipes(query) {
-  const words = tokenize(query);
-  if (words.length === 0) return [];
-  return recipes
-    .map((r) => {
-      const hay = [r.name, ...r.tags, ...r.ingredients.map((i) => i.name)].join(" ").toLowerCase();
-      return { r, score: words.filter((w) => hay.includes(w)).length };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map((x) => x.r);
-}
 
 function beep() {
   try {
@@ -482,8 +470,9 @@ function Timer({ minutes }) {
   );
 }
 
-function CookMode({ recipe, fahrenheit, onExit }) {
+function CookMode({ recipe, fahrenheit, units, mult, onExit }) {
   const [i, setI] = useState(0);
+  const [showIngs, setShowIngs] = useState(false);
   const step = recipe.steps[i];
   const last = i === recipe.steps.length - 1;
   const parts = useMemo(() => glossify(fmtTemp(step.text, fahrenheit), new Set()), [step, fahrenheit]);
@@ -498,6 +487,19 @@ function CookMode({ recipe, fahrenheit, onExit }) {
     <div className="cook" role="dialog" aria-modal="true" aria-label={`Cook mode: ${recipe.name}`}>
       <button className="back" onClick={onExit}>✕ Exit</button>
       <p className="card-meta">{recipe.name} · Step {i + 1} of {recipe.steps.length}</p>
+      <button className="pill cook-ings-btn" aria-expanded={showIngs} onClick={() => setShowIngs(!showIngs)}>
+        {showIngs ? "Hide ingredients" : "Show ingredients"}
+      </button>
+      {showIngs && (
+        <div className="cook-ings">
+          {mult !== 1 && <p className="card-meta">Scaled ×{fmtMult(mult)}</p>}
+          <ul>
+            {recipe.ingredients.map((ing, n) => (
+              <li key={n}><strong>{fmtAmount(ing.grams * mult, ing.name, units)}</strong> {ing.name}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <h2>{step.title}</h2>
       <Gloss key={`g${i}`} parts={parts} className="cook-text" />
       {(step.time || step.temp) && (
@@ -580,7 +582,7 @@ function PanHelper({ pan, choice, mult, onChoose }) {
   );
 }
 
-function RecipePage({ recipe, fahrenheit, cups, saved, onSave, inList, onToggleList, note, onNote, cardProps, onBack }) {
+function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onToggleList, onUpdateList, note, onNote, cardProps, onBack }) {
   const [mult, setMult] = useState(1);
   const [panChoice, setPanChoice] = useState("");
   const [done, setDone] = useState([]);
@@ -619,9 +621,14 @@ function RecipePage({ recipe, fahrenheit, cups, saved, onSave, inList, onToggleL
         <button className="pill" aria-pressed={saved} onClick={() => onSave(recipe.id)}>{saved ? "♥ Saved" : "♡ Save"}</button>
         <button className="pill" onClick={copy}>{copied ? "Link copied!" : "Copy link"}</button>
         <button className="pill" onClick={() => window.print()}>Print</button>
-        <button className="pill" aria-pressed={inList} onClick={() => onToggleList(recipe.id)}>
-          {inList ? "✓ On shopping list" : "+ Shopping list"}
+        <button className="pill" aria-pressed={listMult != null} onClick={() => onToggleList(recipe.id, mult)}>
+          {listMult != null
+            ? `✓ On shopping list${listMult !== 1 ? ` (×${fmtMult(listMult)})` : ""}`
+            : `+ Shopping list${mult !== 1 ? ` (×${fmtMult(mult)})` : ""}`}
         </button>
+        {listMult != null && Math.abs(listMult - mult) > 0.001 && (
+          <button className="pill" onClick={() => onUpdateList(recipe.id, mult)}>Update list to ×{fmtMult(mult)}</button>
+        )}
         <button className="surprise" onClick={() => setCooking(true)}>Start cooking</button>
       </div>
 
@@ -635,28 +642,29 @@ function RecipePage({ recipe, fahrenheit, cups, saved, onSave, inList, onToggleL
           ))}
           {mult !== 1 && <button className="linkish" onClick={() => scaleTo(1)}>Reset to original</button>}
         </div>
-                <p className="note no-print">
-          {cups
+        <p className="note no-print">
+          {units !== "g"
             ? "Switch to Grams (top right) to type your own amounts."
             : "Type an amount in the Your amount column (like 300 g flour) and everything else scales to match."}
+          {units === "oz" ? " Ounces are weights, so use a kitchen scale, even for milk and water." : ""}
         </p>
         {pan && <PanHelper pan={pan} choice={panChoice} mult={mult} onChoose={choosePan} />}
-        <div className="ing-head" aria-hidden="true">
+        <div className={`ing-head${mult !== 1 ? " scaled" : ""}`} aria-hidden="true">
           <span>Original recipe</span>
           <span>Your amount</span>
         </div>
-        <ul className="checklist ing-list">
+        <ul className={`checklist ing-list${mult !== 1 ? " scaled" : ""}`}>
           {recipe.ingredients.map((ing, n) => (
             <li key={n} className={`ing-row${done.includes(n) ? " done" : ""}`}>
               <label className="ing-orig">
                 <input type="checkbox" checked={done.includes(n)} onChange={() => tick(n)} />
                 <span>
-                  <strong>{fmtAmount(ing.grams, ing.name, cups)}</strong> {ing.name}
+                  <strong>{fmtAmount(ing.grams, ing.name, units)}</strong> {ing.name}
                 </span>
               </label>
               <div className="ing-your">
-                {cups ? (
-                  <strong>{fmtAmount(ing.grams * mult, ing.name, cups)}</strong>
+                {units !== "g" ? (
+                  <strong>{fmtAmount(ing.grams * mult, ing.name, units)}</strong>
                 ) : (
                   <AmountInput grams={ing.grams} mult={mult} name={ing.name} onScale={setMult} />
                 )}
@@ -726,7 +734,11 @@ function RecipePage({ recipe, fahrenheit, cups, saved, onSave, inList, onToggleL
         </section>
       )}
 
-      {cooking && <CookMode recipe={recipe} fahrenheit={fahrenheit} onExit={() => setCooking(false)} />}
+      <p className="print-only print-foot">
+        Bake Inspo · {recipe.name}{mult !== 1 ? ` · scaled ×${fmtMult(mult)}` : ""}
+      </p>
+
+      {cooking && <CookMode recipe={recipe} fahrenheit={fahrenheit} units={units} mult={mult} onExit={() => setCooking(false)} />}
     </article>
   );
 }
@@ -780,15 +792,16 @@ function NoMatch({ query, cardProps, onPick }) {
   );
 }
 
-function ShoppingList({ cart, cups, onRemove }) {
+function ShoppingList({ cart, units, onRemove, onClear }) {
   const [copied, setCopied] = useState(false);
-  const picked = cart.map((id) => byId[id]).filter(Boolean);
-  const items = combine(picked);
+  const picked = cart.map((e) => ({ r: byId[e.id], mult: e.mult })).filter((x) => x.r);
+  const items = combine(picked.map(({ r, mult }) => ({ ingredients: r.ingredients, mult })));
+  const anyScaled = picked.some((x) => x.mult !== 1);
   if (picked.length === 0) {
     return <p className="empty">Your list is empty. Open a recipe and tap "+ Shopping list".</p>;
   }
   const copy = async () => {
-    const text = items.map((i) => `${fmtAmount(i.grams, i.name, cups)} ${i.name}`).join("\n");
+    const text = items.map((i) => `${fmtAmount(i.grams, i.name, units)} ${i.name}`).join("\n");
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -799,25 +812,28 @@ function ShoppingList({ cart, cups, onRemove }) {
     <article className="recipe">
       <h2>Shopping list</h2>
       <div className="filters no-print">
-        {picked.map((r) => (
+        {picked.map(({ r, mult }) => (
           <button key={r.id} className="pill" onClick={() => onRemove(r.id)} aria-label={`Remove ${r.name}`}>
-            {r.name} ✕
+            {r.name}{mult !== 1 ? ` ×${fmtMult(mult)}` : ""} ✕
           </button>
         ))}
       </div>
+      {anyScaled && (
+        <p className="note">Amounts include the scale you chose on each recipe. For eggs, buy the next whole egg.</p>
+      )}
       <ul className="checklist">
         {items.map((i) => (
           <li key={i.name}>
             <label>
               <input type="checkbox" />
-              <span><strong>{fmtAmount(i.grams, i.name, cups)}</strong> {i.name}</span>
+              <span><strong>{fmtAmount(i.grams, i.name, units)}</strong> {i.name}</span>
             </label>
           </li>
         ))}
       </ul>
       <div className="actions no-print">
         <button className="pill" onClick={copy}>{copied ? "Copied!" : "Copy list"}</button>
-        <button className="pill" onClick={() => picked.forEach((r) => onRemove(r.id))}>Clear all</button>
+        <button className="pill" onClick={onClear}>Clear all</button>
       </div>
     </article>
   );
@@ -879,7 +895,7 @@ export default function App() {
   const [saved, setSaved] = useStored("saved", []);
   const [cart, setCart] = useStored("cart", []);
   const [notes, setNotes] = useStored("notes", {});
-  const [cups, setCups] = useStored("cups", false);
+  const [units, setUnits] = useStored("units", store.get("cups", false) ? "cups" : "g");
   const [fahrenheit, setFahrenheit] = useStored("fahrenheit", false);
   const [theme, setTheme] = useStored(
     "theme",
@@ -910,7 +926,11 @@ export default function App() {
     setMissingId(null);
   };
   const toggleSave = (id) => setSaved(saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id]);
-  const toggleCart = (id) => setCart(cart.includes(id) ? cart.filter((x) => x !== id) : [...cart, id]);
+  const cartItems = cart.map(normCart);
+  const listMultOf = (id) => cartItems.find((e) => e.id === id)?.mult ?? null;
+  const toggleCart = (id, mult = 1) =>
+    setCart(cartItems.some((e) => e.id === id) ? cartItems.filter((e) => e.id !== id) : [...cartItems, { id, mult }]);
+  const updateCart = (id, mult) => setCart(cartItems.map((e) => (e.id === id ? { ...e, mult } : e)));
   const toggleFilter = (f) => setActive(active.includes(f) ? active.filter((x) => x !== f) : [...active, f]);
   const setNote = (id, text) => setNotes({ ...notes, [id]: text });
   const go = (v) => { setView(v); setPath([]); setColl(null); setQuery(""); setMenuOpen(false); closeRecipe(); };
@@ -918,7 +938,7 @@ export default function App() {
   const cardProps = { saved, onOpen: openRecipe, onSave: toggleSave };
   const filterProps = { active, onToggle: toggleFilter, onClear: () => setActive([]) };
   const searching = query.trim().length > 0;
-  const results = useMemo(() => searchRecipes(query), [query]);
+  const results = useMemo(() => searchRecipes(query, recipes), [query]);
 
   let content;
   if (selected) {
@@ -927,11 +947,12 @@ export default function App() {
         key={selected.id}
         recipe={selected}
         fahrenheit={fahrenheit}
-        cups={cups}
+        units={units}
         saved={saved.includes(selected.id)}
         onSave={toggleSave}
-        inList={cart.includes(selected.id)}
+        listMult={listMultOf(selected.id)}
         onToggleList={toggleCart}
+        onUpdateList={updateCart}
         note={notes[selected.id] ?? ""}
         onNote={setNote}
         cardProps={cardProps}
@@ -943,7 +964,7 @@ export default function App() {
   } else if (view === "about") {
     content = <About />;
   } else if (view === "list") {
-    content = <ShoppingList cart={cart} cups={cups} onRemove={toggleCart} />;
+    content = <ShoppingList cart={cartItems} units={units} onRemove={(id) => toggleCart(id)} onClear={() => setCart([])} />;
   } else if (view === "pantry") {
     content = <Pantry have={have} setHave={setHave} cardProps={cardProps} />;
   } else if (view === "saved") {
@@ -987,7 +1008,7 @@ export default function App() {
             <button aria-current={view === "about" ? "page" : undefined} onClick={() => go("about")}>About</button>
           </div>
           <div className="toggles">
-            <button onClick={() => setCups(!cups)} aria-label="Toggle grams or cups">{cups ? "Cups" : "Grams"}</button>
+            <button onClick={() => setUnits(UNIT_NEXT[units] ?? "g")} aria-label="Change measuring units: grams, cups or ounces">{UNIT_LABEL[units] ?? "Grams"}</button>
             <button onClick={() => setFahrenheit(!fahrenheit)} aria-label="Toggle temperature unit">°{fahrenheit ? "F" : "C"}</button>
             <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle dark mode">
               {theme === "dark" ? "☀️" : "🌙"}
