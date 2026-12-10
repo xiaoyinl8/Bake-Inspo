@@ -255,3 +255,23 @@ export function related(r, all, n = 4) {
     .slice(0, n)
     .map((o) => o.x);
 }
+
+
+/* ---------- allergens (read from ingredient names only) ---------- */
+const ALLERGENS = [
+  ["gluten", /(?<!almond )(?<!coconut )(?<!rice )flour|wheat|\bpastry\b|bread|semolina|couscous|graham|cracker|\boats?\b|barley|\brye\b|biscuit/i],
+  ["dairy", /(?<!peanut )(?<!almond )(?<!cocoa )(?<!nut )butter|(?<!coconut )(?<!almond )\bmilk|(?<!coconut )cream(?! of tartar)|cheese|yogh?urt|mascarpone|ghee|whey|custard/i],
+  ["egg", /\begg|meringue|mayonnaise/i],
+  ["peanuts", /peanut/i],
+  ["tree nuts", /almond|pistachio|walnut|pecan|hazelnut|cashew|macadamia|marzipan|praline|pine nut|nutella/i],
+  ["sesame", /sesame|tahini/i],
+  ["soy", /\bsoy|tofu|edamame/i],
+];
+// store-bought products whose recipe changes by brand (soy lecithin, milk powder, shared factories)
+const CHECK_LABEL = /chocolate|chips|puff pastry|sprinkle|marshmallow|caramel|candy|cereal/i;
+export function allergensOf(r) {
+  const names = r.ingredients.map((i) => i.name.replace(/^[a-z ]+:\s*/i, "").replace(/\s*\(.*?\)/g, ""));
+  const has = ALLERGENS.filter(([, re]) => names.some((n) => re.test(n))).map(([label]) => label);
+  const check = [...new Set(names.map((n) => n.replace(/,.*$/, "").trim().toLowerCase()).filter((n) => CHECK_LABEL.test(n)))];
+  return { has, check };
+}
