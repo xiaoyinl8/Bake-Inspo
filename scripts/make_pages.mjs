@@ -9,6 +9,8 @@ const SITE = (process.env.SITE_URL || "").replace(/\/?$/, "/"); // e.g. https://
 const hasSite = Boolean(process.env.SITE_URL);
 const dataDir = "src/data";
 const dist = "dist";
+// Optional: put a 1200 x 630 picture at public/og-image.png and every shared recipe link shows it as the preview.
+const hasImage = hasSite && fs.existsSync("public/og-image.png");
 
 if (!fs.existsSync(dist)) {
   console.error("dist/ not found. Run `vite build` first.");
@@ -59,7 +61,7 @@ ${url ? `<link rel="canonical" href="${esc(url)}">\n<meta property="og:url" cont
 <meta property="og:site_name" content="Bake Inspo">
 <meta property="og:title" content="${esc(r.name)} · Bake Inspo">
 <meta property="og:description" content="${esc(description)}">
-<meta name="twitter:card" content="summary">
+${hasImage ? `<meta property="og:image" content="${esc(SITE + "og-image.png")}">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="${esc(SITE + "og-image.png")}">` : `<meta name="twitter:card" content="summary">`}
 <script type="application/ld+json">${ldJson}</script>
 <script>location.replace("../../#/r/${encodeURIComponent(r.id)}");</script>
 </head>
