@@ -6,11 +6,11 @@ import { MOODS } from "./moods.js";
 import { glossify } from "./glossary.js";
 import {
   DIET_FILTERS, fmtAmount, substitutionsFor, seasonName, seasonalRecipes,
-  suggestRecipes, combine, dailyPick, LEFTOVERS, related, searchRecipes,
+  suggestRecipes, combine, dailyPick, LEFTOVERS, related, searchRecipes, allergensOf,
 } from "./extras.js";
 
 // Change this to your repo's issues page (or a mailto: link) so visitors can report wrong amounts
-const FEEDBACK_URL = "https://github.com/xiaoyinl8/Bake-Inspo/issues/new";
+const FEEDBACK_URL = "https://github.com/YOUR-USERNAME/YOUR-REPO/issues/new";
 
 const recipeFiles = import.meta.glob("./data/*.json", { eager: true });
 const recipes = Object.values(recipeFiles).flatMap((m) => m.default);
@@ -60,6 +60,17 @@ function useStored(key, initial) {
 const normCart = (e) => (typeof e === "string" ? { id: e, mult: 1 } : { id: e.id, mult: e.mult > 0 ? e.mult : 1 });
 const UNIT_NEXT = { g: "cups", cups: "oz", oz: "g" };
 const UNIT_LABEL = { g: "Grams", cups: "Cups", oz: "Oz" };
+
+// "My bakes" log helpers
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const fmtDate = (s) => new Date(`${s}T00:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+const avgRating = (list) => {
+  const r = list.filter((b) => b.rating > 0);
+  return r.length ? r.reduce((t, b) => t + b.rating, 0) / r.length : 0;
+};
 
 const minutesOf = (r) => {
   const h = /(\d+)\s*hour/.exec(r.totalTime);
@@ -582,12 +593,148 @@ function PanHelper({ pan, choice, mult, onChoose }) {
   );
 }
 
-function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onToggleList, onUpdateList, note, onNote, cardProps, onBack }) {
+/* ---------- allergens ---------- */
+function Allergens({ recipe }) {
+  const { has, check } = useMemo(() => allergensOf(recipe), [recipe]);
+  return (
+    <section className="allergens" aria-label="Allergen information">
+      <p>
+        <strong>Contains:</strong>{" "}
+        {has.length > 0
+          ? has.map((a) => <span key={a} className="allergen">{a}</span>)
+          : "none of the common allergens, going by the ingredient names"}
+      </p>
+      {check.length > 0 && (
+        <p className="note">Check the label on: {check.join(", ")}. Brands differ, and soy, milk or nuts may be added or share a factory.</p>
+      )}
+      <p className="note">Based on ingredient names only. Always read the packaging if you're baking for someone with an allergy.</p>
+    </section>
+  );
+}
+
+/* ---------- my bakes ---------- */
+const Rating = ({ n }) => (
+  <span className="rating-static" aria-label={n ? `${n} out of 5` : "not rated"}>
+    {n ? "★".repeat(n) + "☆".repeat(5 - n) : "not rated"}
+  </span>
+);
+
+function BakeLog({ recipe, bakes, onAdd, onRemove }) {
+  const [date, setDate] = useState(todayStr);
+  const [rating, setRating] = useState(0);
+  const [text, setText] = useState("");
+  const mine = bakes.filter((b) => b.id === recipe.id).sort((a, b) => b.date.localeCompare(a.date));
+  const avg = avgRating(mine);
+  const add = () => {
+    if (!date) return;
+    onAdd({ key: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, id: recipe.id, date, rating, note: text.trim() });
+    setRating(0);
+    setText("");
+    setDate(todayStr());
+  };
+  return (
+    <section className="bakes no-print">
+      <h3>My bakes</h3>
+      {mine.length > 0 && (
+        <p className="note">
+          Baked {mine.length} {mine.length === 1 ? "time" : "times"}{avg ? ` · average ${fmtMult(avg)} out of 5` : ""}
+        </p>
+      )}
+      <div className="bake-form">
+        <label className="bake-date-field">
+          Date <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="Date you baked it" />
+        </label>
+        <div className="rate" role="radiogroup" aria-label="Your rating">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={rating === n}
+              aria-label={`${n} ${n === 1 ? "star" : "stars"}`}
+              className={`rate-btn${n <= rating ? " on" : ""}`}
+              onClick={() => setRating(rating === n ? 0 : n)}
+            >
+              {n <= rating ? "★" : "☆"}
+            </button>
+          ))}
+        </div>
+        <input
+          type="text"
+          className="bake-note"
+          value={text}
+          maxLength={300}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="How did it turn out? What would you change?"
+          aria-label="Notes about this bake"
+        />
+        <button className="surprise" onClick={add}>I baked this</button>
+      </div>
+      {mine.length > 0 && (
+        <ul className="bake-list">
+          {mine.map((b) => (
+            <li key={b.key}>
+              <span className="bake-date">{fmtDate(b.date)}</span> <Rating n={b.rating} />
+              {b.note && <span className="bake-text"> {b.note}</span>}{" "}
+              <button className="linkish" onClick={() => onRemove(b.key)} aria-label={`Remove the bake from ${fmtDate(b.date)}`}>Remove</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="note">Saved in this browser only.</p>
+    </section>
+  );
+}
+
+function BakesPage({ bakes, cardProps, onRemove }) {
+  const list = bakes
+    .filter((b) => byId[b.id])
+    .sort((a, b) => b.date.localeCompare(a.date) || b.key.localeCompare(a.key));
+  if (list.length === 0) {
+    return <p className="empty">Nothing in your bakes yet. Open a recipe and tap "I baked this" after you cook it.</p>;
+  }
+  const ids = [...new Set(list.map((b) => b.id))];
+  const favs = ids
+    .map((id) => ({ r: byId[id], a: avgRating(list.filter((b) => b.id === id)) }))
+    .filter((x) => x.a >= 4)
+    .sort((x, y) => y.a - x.a)
+    .map((x) => x.r);
+  return (
+    <article className="recipe">
+      <h2>My bakes</h2>
+      <p className="note">
+        {list.length} {list.length === 1 ? "bake" : "bakes"} · {ids.length} of {recipes.length} recipes tried. Saved in this browser only.
+      </p>
+      {favs.length > 0 && (
+        <>
+          <h3>Would bake again</h3>
+          <RecipeGrid list={favs} active={[]} cardProps={cardProps} />
+        </>
+      )}
+      <h3>History</h3>
+      <ul className="bake-list">
+        {list.map((b) => (
+          <li key={b.key}>
+            <span className="bake-date">{fmtDate(b.date)}</span>{" "}
+            <button className="linkish" onClick={() => cardProps.onOpen(byId[b.id])}>{byId[b.id].name}</button>{" "}
+            <Rating n={b.rating} />
+            {b.note && <span className="bake-text"> {b.note}</span>}{" "}
+            <button className="linkish" onClick={() => onRemove(b.key)} aria-label={`Remove the bake of ${byId[b.id].name} from ${fmtDate(b.date)}`}>Remove</button>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onToggleList, onUpdateList, note, onNote, bakes, onAddBake, onRemoveBake, cardProps, onBack }) {
   const [mult, setMult] = useState(1);
   const [panChoice, setPanChoice] = useState("");
   const [done, setDone] = useState([]);
   const [cooking, setCooking] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [pdfHint, setPdfHint] = useState(false);
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const subs = substitutionsFor(recipe);
   const pan = panOf(recipe);
   const info = INFO[recipe.id];
@@ -605,6 +752,17 @@ function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onTogg
       setTimeout(() => setCopied(false), 1500);
     } catch { /* ignore */ }
   };
+  // The browser's print window can save a PDF. The page title becomes the file name.
+  const savePdf = () => {
+    setPdfHint(true);
+    setTimeout(() => setPdfHint(false), 15000);
+    setTimeout(() => window.print(), 60);
+  };
+  const share = async () => {
+    try {
+      await navigator.share({ title: `${recipe.name} · Bake Inspo`, text: `${recipe.name}: makes ${recipe.yield}, ${recipe.totalTime}`, url: shareUrl(recipe.id) });
+    } catch { /* cancelled */ }
+  };
   const scaleTo = (m) => { setMult(m); setPanChoice(""); };
   const hasEggs = recipe.ingredients.some((i) => /\begg/i.test(i.name) && !/egg wash/i.test(i.name));
   const hasTiny = recipe.ingredients.some((i) => i.grams * mult < 1);
@@ -621,6 +779,8 @@ function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onTogg
         <button className="pill" aria-pressed={saved} onClick={() => onSave(recipe.id)}>{saved ? "♥ Saved" : "♡ Save"}</button>
         <button className="pill" onClick={copy}>{copied ? "Link copied!" : "Copy link"}</button>
         <button className="pill" onClick={() => window.print()}>Print</button>
+        <button className="pill" onClick={savePdf}>Save as PDF</button>
+        {canShare && <button className="pill" onClick={share}>Share</button>}
         <button className="pill" aria-pressed={listMult != null} onClick={() => onToggleList(recipe.id, mult)}>
           {listMult != null
             ? `✓ On shopping list${listMult !== 1 ? ` (×${fmtMult(listMult)})` : ""}`
@@ -632,7 +792,14 @@ function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onTogg
         <button className="surprise" onClick={() => setCooking(true)}>Start cooking</button>
       </div>
 
+      {pdfHint && (
+        <p className="note no-print" role="status">
+          In the print window, set the destination to "Save as PDF" (on iPhone or iPad: tap the share icon, then "Save to Files"). The PDF is named after the recipe.
+        </p>
+      )}
+
       <RecipeHeader recipe={recipe} mult={mult} />
+      <Allergens recipe={recipe} />
 
       <section className="ingredients">
         <h3>What you need</h3>
@@ -714,6 +881,8 @@ function RecipePage({ recipe, fahrenheit, units, saved, onSave, listMult, onTogg
           <p>{info.store}</p>
         </section>
       )}
+
+      <BakeLog recipe={recipe} bakes={bakes} onAdd={onAddBake} onRemove={onRemoveBake} />
 
       <section className="notes no-print">
         <h3>My notes</h3>
@@ -895,6 +1064,7 @@ export default function App() {
   const [saved, setSaved] = useStored("saved", []);
   const [cart, setCart] = useStored("cart", []);
   const [notes, setNotes] = useStored("notes", {});
+  const [bakes, setBakes] = useStored("bakes", []);
   const [units, setUnits] = useStored("units", store.get("cups", false) ? "cups" : "g");
   const [fahrenheit, setFahrenheit] = useStored("fahrenheit", false);
   const [theme, setTheme] = useStored(
@@ -933,6 +1103,8 @@ export default function App() {
   const updateCart = (id, mult) => setCart(cartItems.map((e) => (e.id === id ? { ...e, mult } : e)));
   const toggleFilter = (f) => setActive(active.includes(f) ? active.filter((x) => x !== f) : [...active, f]);
   const setNote = (id, text) => setNotes({ ...notes, [id]: text });
+  const addBake = (entry) => setBakes([...bakes, entry]);
+  const removeBake = (key) => setBakes(bakes.filter((b) => b.key !== key));
   const go = (v) => { setView(v); setPath([]); setColl(null); setQuery(""); setMenuOpen(false); closeRecipe(); };
 
   const cardProps = { saved, onOpen: openRecipe, onSave: toggleSave };
@@ -955,6 +1127,9 @@ export default function App() {
         onUpdateList={updateCart}
         note={notes[selected.id] ?? ""}
         onNote={setNote}
+        bakes={bakes}
+        onAddBake={addBake}
+        onRemoveBake={removeBake}
         cardProps={cardProps}
         onBack={closeRecipe}
       />
@@ -965,6 +1140,8 @@ export default function App() {
     content = <About />;
   } else if (view === "list") {
     content = <ShoppingList cart={cartItems} units={units} onRemove={(id) => toggleCart(id)} onClear={() => setCart([])} />;
+  } else if (view === "bakes") {
+    content = <BakesPage bakes={bakes} cardProps={cardProps} onRemove={removeBake} />;
   } else if (view === "pantry") {
     content = <Pantry have={have} setHave={setHave} cardProps={cardProps} />;
   } else if (view === "saved") {
@@ -1004,6 +1181,7 @@ export default function App() {
             <button aria-current={view === "browse" ? "page" : undefined} onClick={() => go("browse")}>Browse</button>
             <button aria-current={view === "pantry" ? "page" : undefined} onClick={() => go("pantry")}>Pantry</button>
             <button aria-current={view === "saved" ? "page" : undefined} onClick={() => go("saved")}>Saved{saved.length ? ` (${saved.length})` : ""}</button>
+            <button aria-current={view === "bakes" ? "page" : undefined} onClick={() => go("bakes")}>Bakes{bakes.length ? ` (${bakes.length})` : ""}</button>
             <button aria-current={view === "list" ? "page" : undefined} onClick={() => go("list")}>List{cart.length ? ` (${cart.length})` : ""}</button>
             <button aria-current={view === "about" ? "page" : undefined} onClick={() => go("about")}>About</button>
           </div>
